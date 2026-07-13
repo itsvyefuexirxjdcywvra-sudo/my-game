@@ -420,7 +420,7 @@
             </div>
             
             <div class="season-selector">
-                <button class="season-btn active" onclick="switchSeason(1)" id="season1Btn">فصل ۱</button>
+                <button class="season-btn active" onclick="switchSeason(1)" id="season1Btn">فصل </button>
                 <button class="season-btn" onclick="switchSeason(2)" id="season2Btn">فصل ۲</button>
             </div>
             
@@ -444,7 +444,7 @@
             <div class="settings-title">⚙️ تنظیمات</div>
             
             <div class="setting-item">
-                <span class="setting-label"> صدای موزیک</span>
+                <span class="setting-label">🎵 صدای موزیک</span>
                 <input type="range" class="volume-slider" id="musicVolume" min="0" max="100" value="50">
                 <span class="volume-value" id="musicVolumeValue">50%</span>
             </div>
@@ -500,7 +500,6 @@
         let gameTime = 0;
         let currentSeason = 1;
 
-        // ✅ تنظیمات صدا
         let musicVolume = 0.5;
         let sfxVolume = 0.7;
         let currentMusicOscillators = [];
@@ -522,7 +521,6 @@
         let equippedSkin = 'default';
         let playerColor = '#FFFFFF';
 
-        // ✅ سیستم جایزه روزانه
         let dailyRewardData = {
             lastClaimDate: null,
             streak: 0
@@ -531,22 +529,21 @@
         const skins = [
             { id: 'redhat', name: 'کلاه قرمز', price: 25, emoji: '🎩' },
             { id: 'sunglasses', name: 'عینک آفتابی', price: 40, emoji: '🕶️' },
-            { id: 'crown', name: 'تاج طلایی', price: 53, emoji: '👑' },
-            { id: 'argentina', name: 'لباس آرژانتین', price: 10, emoji: '🇦🇷' }
+            { id: 'crown', name: 'تاج طلایی', price: 53, emoji: '' },
+            { id: 'argentina', name: 'لباس آرژانتین', price: 10, emoji: '🇦' }
         ];
 
         const playerColors = [
             { id: 'color_white', name: 'سفید', color: '#FFFFFF', price: 0, emoji: '⚪' },
             { id: 'color_blue', name: 'آبی', color: '#3498DB', price: 15, emoji: '🔵' },
-            { id: 'color_green', name: 'سبز', color: '#2ECC71', price: 15, emoji: '🟢' },
-            { id: 'color_yellow', name: 'زرد', color: '#F1C40F', price: 15, emoji: '' },
+            { id: 'color_green', name: 'سبز', color: '#2ECC71', price: 15, emoji: '' },
+            { id: 'color_yellow', name: 'زرد', color: '#F1C40F', price: 15, emoji: '🟡' },
             { id: 'color_purple', name: 'بنفش', color: '#9B59B6', price: 15, emoji: '🟣' },
             { id: 'color_orange', name: 'نارنجی', color: '#E67E22', price: 15, emoji: '' }
         ];
 
         let audioCtx = null;
 
-        // ✅ تابع تبدیل اعداد به فارسی - اصلاح شده
         function toPersianNumber(num) {
             const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
             return num.toString().split('').map(digit => {
@@ -555,7 +552,6 @@
             }).join('');
         }
 
-        // ✅ سیستم صوتی پیشرفته با موسیقی متفاوت برای هر فصل
         function initAudio() {
             if (!audioCtx) {
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -565,14 +561,11 @@
 
         function playSeasonMusic(season) {
             if (!audioCtx) return;
-            
-            // ✅ توقف موسیقی قبلی قبل از پخش جدید
             stopMusic();
             
-            // فرکانس‌های مختلف برای هر فصل
             const seasonFrequencies = {
-                1: [261.63, 329.63, 392.00], // C Major - فصل 1
-                2: [293.66, 349.23, 440.00]  // D Major - فصل 2
+                1: [261.63, 329.63, 392.00],
+                2: [293.66, 349.23, 440.00]
             };
             
             const frequencies = seasonFrequencies[season] || seasonFrequencies[1];
@@ -599,19 +592,16 @@
                 noteIndex = (noteIndex + 1) % frequencies.length;
             }
             
-            // پخش نت‌ها هر 500 میلی‌ثانیه
             musicInterval = setInterval(playNextNote, 500);
-            playNextNote(); // پخش اولین نت بلافاصله
+            playNextNote();
         }
 
         function stopMusic() {
-            // ✅ توقف interval
             if (musicInterval) {
                 clearInterval(musicInterval);
                 musicInterval = null;
             }
             
-            // ✅ توقف همه oscillators
             currentMusicOscillators.forEach(osc => {
                 try {
                     osc.stop();
@@ -714,19 +704,16 @@
             ctx.globalAlpha = 1;
         }
 
-        // ✅ مدیریت جایزه روزانه
         function checkDailyReward() {
             const today = new Date().toDateString();
             const rewardBtn = document.getElementById('dailyReward');
             const rewardAmount = document.getElementById('dailyRewardAmount');
             
             if (dailyRewardData.lastClaimDate === today) {
-                // امروز جایزه رو گرفتی
                 rewardBtn.classList.add('claimed');
                 rewardBtn.innerHTML = '✅ جایزه امروز رو گرفتی!';
                 rewardBtn.onclick = null;
             } else {
-                // محاسبه جایزه بر اساس streak
                 const rewards = [1, 2, 3, 4, 10];
                 const reward = rewards[dailyRewardData.streak % 5];
                 rewardAmount.textContent = toPersianNumber(reward);
@@ -755,7 +742,7 @@
             checkDailyReward();
             updateUI();
             
-            showMessage('🎁 جایزه روزانه!', `تبریک! ${toPersianNumber(reward)} سکه گرفتی! `, 'متوجه شدم', () => {
+            showMessage(' جایزه روزانه!', `تبریک! ${toPersianNumber(reward)} سکه گرفتی! 🪙`, 'متوجه شدم', () => {
                 hideMessage();
             });
         }
@@ -789,11 +776,9 @@
                         }
                     }
 
-                    // ✅ بارگذاری تنظیمات صدا
                     musicVolume = data.musicVolume !== undefined ? data.musicVolume : 0.5;
                     sfxVolume = data.sfxVolume !== undefined ? data.sfxVolume : 0.7;
                     
-                    // آپدیت اسلایدرها
                     document.getElementById('musicVolume').value = musicVolume * 100;
                     document.getElementById('sfxVolume').value = sfxVolume * 100;
                     document.getElementById('musicVolumeValue').textContent = Math.round(musicVolume * 100) + '%';
@@ -837,7 +822,6 @@
             document.getElementById('season1Btn').classList.toggle('active', season === 1);
             document.getElementById('season2Btn').classList.toggle('active', season === 2);
             
-            // ✅ تغییر موسیقی هنگام تغییر فصل
             if (audioCtx && (gameState === 'menu' || gameState === 'playing')) {
                 playSeasonMusic(season);
             }
@@ -869,7 +853,6 @@
             saveProgress();
         }
 
-        // ✅ کنترل صدای موزیک و افکت‌ها
         document.addEventListener('DOMContentLoaded', () => {
             const musicSlider = document.getElementById('musicVolume');
             const sfxSlider = document.getElementById('sfxVolume');
@@ -906,7 +889,6 @@
 
                 let statusText = isEquipped ? '✅ انتخاب شده' : isOwned ? '👕 انتخاب کن' : '🛒 خرید';
 
-                // ✅ نمایش صحیح قیمت
                 item.innerHTML = `
                     <div class="item-preview">${skin.emoji}</div>
                     <div class="item-name">${skin.name}</div>
@@ -925,9 +907,8 @@
                 if (isEquipped) item.classList.add('equipped');
                 else if (isOwned) item.classList.add('owned');
 
-                let statusText = isEquipped ? '✅ انتخاب شده' : isOwned ? ' انتخاب کن' : '🛒 خرید';
+                let statusText = isEquipped ? '✅ انتخاب شده' : isOwned ? '🎨 انتخاب کن' : '🛒 خرید';
 
-                // ✅ نمایش صحیح قیمت
                 item.innerHTML = `
                     <div class="item-preview"><span style="color:${colorOpt.color}; font-size: 40px;">●</span></div>
                     <div class="item-name">${colorOpt.name}</div>
@@ -994,7 +975,6 @@
             isJumping: false, isDead: false,
             deathTimer: 0, facingRight: true,
             animFrame: 0, onIce: false,
-            // ✅ برای انیمیشن نرم‌تر
             targetVx: 0,
             smoothVx: 0
         };
@@ -1620,7 +1600,6 @@
         function buildMainMenu() {
             document.getElementById('menuCoins').textContent = '🪙 سکه: ' + toPersianNumber(totalCoins);
             
-            // ✅ نمایش درصد پیشرفت
             const completedLevels = Object.values(levelProgress).filter(status => status === 'completed').length;
             const progressPercent = Math.round((completedLevels / TOTAL_LEVELS) * 100);
             
@@ -1645,7 +1624,6 @@
                 else if (status === 'completed') { statusIcon = '✅'; statusText = 'تکمیل'; }
                 else { statusIcon = '▶️'; statusText = 'شروع'; }
 
-                // ✅ نمایش صحیح نام مرحله با اعداد فارسی
                 btn.innerHTML = `
                     <div class="level-num">${statusIcon}</div>
                     <div>${level.name}</div>
@@ -1660,7 +1638,6 @@
                 menuLevels.appendChild(btn);
             }
             
-            // بررسی جایزه روزانه
             checkDailyReward();
         }
 
@@ -1716,7 +1693,6 @@
             updateUI();
             hideMessage();
             
-            // پخش موسیقی فصل مربوطه
             playSeasonMusic(currentSeason);
         }
 
@@ -1724,7 +1700,6 @@
             document.getElementById('scoreInfo').textContent = 'امتیاز: ' + toPersianNumber(score);
             document.getElementById('coinInfo').textContent = '🪙 سکه: ' + toPersianNumber(totalCoins) + ' (این مرحله: ' + toPersianNumber(levelCoins) + ')';
             
-            // ✅ محاسبه و نمایش درصد پیشرفت
             const completedLevels = Object.values(levelProgress).filter(status => status === 'completed').length;
             const progressPercent = Math.round((completedLevels / TOTAL_LEVELS) * 100);
             document.getElementById('progressInfo').textContent = 'پیشرفت: ' + toPersianNumber(progressPercent) + '%';
@@ -1814,12 +1789,10 @@
             gameTime++;
             const level = levels[currentLevel];
 
-            // ✅ انیمیشن دویدن نرم‌تر با smoothing
             let targetVx = 0;
             if (keys['ArrowRight'] || keys['KeyD']) { targetVx = PLAYER_SPEED; player.facingRight = true; }
             if (keys['ArrowLeft'] || keys['KeyA']) { targetVx = -PLAYER_SPEED; player.facingRight = false; }
 
-            // استفاده از interpolation برای حرکت نرم‌تر
             const smoothing = player.onIce ? 0.04 : 0.15;
             player.smoothVx += (targetVx - player.smoothVx) * smoothing;
             
@@ -2204,9 +2177,11 @@
                 }
             }
 
+            // ✅ رسم پرتگاه با شیب‌های یخی متصل به زمین
             if (level.pit) {
                 const pit = level.pit;
                 
+                // ✅ شیب چپ - یخی و متصل به زمین قهوه‌ای
                 const leftIceGrad = ctx.createLinearGradient(pit.leftSlope.x, GROUND_Y, pit.leftSlope.x, GROUND_Y + pit.depth);
                 leftIceGrad.addColorStop(0, '#AED6F1');
                 leftIceGrad.addColorStop(1, '#85C1E9');
@@ -2219,10 +2194,12 @@
                 ctx.closePath();
                 ctx.fill();
                 
+                // براقیت یخ
                 ctx.fillStyle = 'rgba(255,255,255,0.4)';
                 ctx.fillRect(pit.leftSlope.x + 10, GROUND_Y + 20, 20, 3);
                 ctx.fillRect(pit.leftSlope.x + 15, GROUND_Y + 50, 15, 3);
 
+                // ✅ شیب راست - یخی و متصل به زمین قهوه‌ای
                 const rightIceGrad = ctx.createLinearGradient(pit.x + pit.width - 20, GROUND_Y + pit.depth, pit.rightSlope.x + pit.rightSlope.width, GROUND_Y);
                 rightIceGrad.addColorStop(0, '#85C1E9');
                 rightIceGrad.addColorStop(1, '#AED6F1');
@@ -2235,14 +2212,17 @@
                 ctx.closePath();
                 ctx.fill();
                 
+                // براقیت یخ
                 ctx.fillStyle = 'rgba(255,255,255,0.4)';
                 ctx.fillRect(pit.rightSlope.x + 10, GROUND_Y + 20, 20, 3);
                 ctx.fillRect(pit.rightSlope.x + 15, GROUND_Y + 50, 15, 3);
 
+                // لبه‌های طوسی پرتگاه
                 ctx.fillStyle = '#808080';
                 ctx.fillRect(pit.x, GROUND_Y, 10, pit.depth);
                 ctx.fillRect(pit.x + pit.width - 10, GROUND_Y, 10, pit.depth);
                 
+                // داخل پرتگاه
                 ctx.fillStyle = '#C0C0C0';
                 ctx.fillRect(pit.x + 10, GROUND_Y + 20, pit.width - 20, pit.depth - 20);
                 const gradient = ctx.createLinearGradient(pit.x, GROUND_Y, pit.x, GROUND_Y + pit.depth);
